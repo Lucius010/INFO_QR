@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ card.full_name }} - Digital Business Card</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-white to-slate-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Added back button at the top -->
+        <div class="max-w-2xl mx-auto mb-4">
+            <a href="{{ url_for('index') }}" class="inline-flex items-center gap-2 text-slate-600 hover:text-indigo-600 transition-colors">
+                <i class="fas fa-arrow-left"></i>
+                <span class="font-medium">Back to Home</span>
+            </a>
+        </div>
+
+        <div class="max-w-2xl mx-auto">
+            <!-- Card -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <!-- Header with gradient -->
+                <div class="h-24 bg-gradient-to-r from-indigo-600 to-indigo-800"></div>
+                
+                <!-- Profile Section -->
+                <div class="px-6 py-8">
+                    <!-- Name and Title -->
+                    <div class="text-center mb-6">
+                        <h1 class="text-3xl font-bold text-slate-900 mb-2">{{ card.full_name }}</h1>
+                        {% if card.job_title %}
+                        <p class="text-lg text-indigo-600 font-medium">{{ card.job_title }}</p>
+                        {% endif %}
+                        {% if card.company %}
+                        <p class="text-slate-600 mt-1">
+                            <i class="fas fa-building text-sm mr-1"></i>{{ card.company }}
+                            {% if card.department %} · {{ card.department }}{% endif %}
+                        </p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Bio -->
+                    {% if card.bio %}
+                    <div class="mb-6 p-4 bg-slate-50 rounded-xl">
+                        <p class="text-slate-700 text-center leading-relaxed">{{ card.bio }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Contact Information -->
+                    <div class="space-y-3 mb-6">
+                        {% if card.email %}
+                        <a href="mailto:{{ card.email }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center group-hover:bg-indigo-200 transition-colors">
+                                <i class="fas fa-envelope text-indigo-600"></i>
+                            </div>
+                            <span class="text-slate-700 font-medium">{{ card.email }}</span>
+                        </a>
+                        {% endif %}
+                        
+                        {% if card.phone %}
+                        <a href="tel:{{ card.phone }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center group-hover:bg-green-200 transition-colors">
+                                <i class="fas fa-phone text-green-600"></i>
+                            </div>
+                            <span class="text-slate-700 font-medium">{{ card.phone }}</span>
+                        </a>
+                        {% endif %}
+                        
+                        {% if card.website %}
+                        <a href="{{ card.website }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center group-hover:bg-blue-200 transition-colors">
+                                <i class="fas fa-globe text-blue-600"></i>
+                            </div>
+                            <span class="text-slate-700 font-medium">{{ card.website }}</span>
+                        </a>
+                        {% endif %}
+                        
+                        {% if card.location %}
+                        <div class="flex items-center gap-3 p-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-red-600"></i>
+                            </div>
+                            <span class="text-slate-700 font-medium">{{ card.location }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Social Media -->
+                    {% if card.linkedin or card.twitter or card.github or card.instagram %}
+                    <div class="border-t border-slate-200 pt-6">
+                        <h3 class="text-sm font-semibold text-slate-900 mb-4 text-center">CONNECT WITH ME</h3>
+                        <div class="flex justify-center gap-3">
+                            {% if card.linkedin %}
+                            <a href="{{ card.linkedin if card.linkedin.startswith('http') else 'https://' + card.linkedin }}" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fab fa-linkedin-in text-white text-lg"></i>
+                            </a>
+                            {% endif %}
+                            
+                            {% if card.twitter %}
+                            <a href="{{ card.twitter if card.twitter.startswith('http') else 'https://twitter.com/' + card.twitter.lstrip('@') }}" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-sky-500 hover:bg-sky-600 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fab fa-twitter text-white text-lg"></i>
+                            </a>
+                            {% endif %}
+                            
+                            {% if card.github %}
+                            <a href="{{ card.github if card.github.startswith('http') else 'https://' + card.github }}" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-slate-800 hover:bg-slate-900 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fab fa-github text-white text-lg"></i>
+                            </a>
+                            {% endif %}
+                            
+                            {% if card.instagram %}
+                            <a href="{{ card.instagram if card.instagram.startswith('http') else 'https://instagram.com/' + card.instagram.lstrip('@') }}" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fab fa-instagram text-white text-lg"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Save Contact Button -->
+                    <div class="mt-6">
+                        <button onclick="saveContact()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-4 px-6 rounded-xl transition-colors">
+                            <i class="fas fa-download mr-2"></i>
+                            Save to Contacts
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Code Section -->
+            <div class="mt-6 bg-white rounded-2xl shadow-lg p-6 text-center">
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">Share This Card</h3>
+                <div class="inline-block p-4 bg-white border-4 border-slate-200 rounded-2xl">
+                    <img src="{{ qr_code_url }}" alt="QR Code" class="w-48 h-48">
+                </div>
+                <p class="text-sm text-slate-600 mt-4">Scan to view this business card</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function saveContact() {
+            // Create vCard data
+            const vCard = `BEGIN:VCARD
+VERSION:3.0
+FN:{{ card.full_name }}
+{% if card.job_title %}TITLE:{{ card.job_title }}{% endif %}
+{% if card.company %}ORG:{{ card.company }}{% endif %}
+{% if card.email %}EMAIL:{{ card.email }}{% endif %}
+{% if card.phone %}TEL:{{ card.phone }}{% endif %}
+{% if card.website %}URL:{{ card.website }}{% endif %}
+{% if card.location %}ADR:;;{{ card.location }};;;;{% endif %}
+{% if card.bio %}NOTE:{{ card.bio }}{% endif %}
+END:VCARD`;
+
+            // Create blob and download
+            const blob = new Blob([vCard], { type: 'text/vcard' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '{{ card.full_name }}.vcf';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>

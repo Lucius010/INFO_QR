@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan QR Code - QR-Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header with Back Button -->
+        <div class="max-w-2xl mx-auto mb-8">
+            <a href="{{ url_for('index') }}" class="inline-flex items-center text-slate-600 hover:text-slate-900 mb-4">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Back to Home
+            </a>
+            <h1 class="text-3xl font-bold text-slate-900">Scan QR Code</h1>
+            <p class="text-slate-600 mt-2">Scan a business card QR code to view contact information</p>
+        </div>
+
+        <!-- Scanner Container -->
+        <div class="max-w-2xl mx-auto">
+            <!-- Camera Scanner -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold text-slate-900">
+                        <i class="fas fa-camera mr-2 text-indigo-600"></i>
+                        Camera Scanner
+                    </h2>
+                    <button id="toggleCamera" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
+                        Start Camera
+                    </button>
+                </div>
+                
+                <!-- Camera View -->
+                <div id="reader" class="rounded-xl overflow-hidden bg-slate-900" style="display: none;"></div>
+                
+                <!-- Camera Placeholder -->
+                <div id="cameraPlaceholder" class="aspect-video bg-slate-100 rounded-xl flex flex-col items-center justify-center">
+                    <i class="fas fa-camera text-6xl text-slate-300 mb-4"></i>
+                    <p class="text-slate-600 font-medium">Click "Start Camera" to begin scanning</p>
+                    <p class="text-sm text-slate-500 mt-2">Position the QR code within the camera view</p>
+                </div>
+
+                <!-- Scan Result -->
+                <div id="scanResult" class="mt-4 p-4 bg-green-50 border-2 border-green-200 rounded-xl" style="display: none;">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-2xl text-green-600 mt-1"></i>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-green-900 mb-1">QR Code Detected!</h3>
+                            <p class="text-sm text-green-800 mb-3">Redirecting to business card...</p>
+                            <a id="cardLink" href="#" class="text-indigo-600 hover:text-indigo-700 font-medium text-sm">
+                                View Card Now <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manual Entry Option -->
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-xl font-semibold text-slate-900 mb-4">
+                    <i class="fas fa-keyboard mr-2 text-indigo-600"></i>
+                    Manual Entry
+                </h2>
+                <p class="text-slate-600 text-sm mb-4">Have a card URL? Enter it below:</p>
+                
+                <form id="manualForm" class="flex gap-3">
+                    <input 
+                        type="url" 
+                        id="manualUrl" 
+                        placeholder="https://yoursite.com/view-card/abc123" 
+                        class="flex-1 px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        required
+                    >
+                    <button 
+                        type="submit" 
+                        class="bg-slate-700 hover:bg-slate-800 text-white font-semibold py-3 px-6 rounded-xl transition-colors whitespace-nowrap"
+                    >
+                        Go <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Tips -->
+            <div class="mt-6 bg-blue-50 border-2 border-blue-200 rounded-xl p-4">
+                <h3 class="font-semibold text-blue-900 mb-2 flex items-center">
+                    <i class="fas fa-lightbulb mr-2"></i>
+                    Scanning Tips
+                </h3>
+                <ul class="text-sm text-blue-800 space-y-1">
+                    <li>• Hold your device steady and ensure good lighting</li>
+                    <li>• Position the QR code within the camera frame</li>
+                    <li>• Keep the camera 6-12 inches from the QR code</li>
+                    <li>• Allow camera permissions when prompted</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let html5QrcodeScanner = null;
+        let isScanning = false;
+
+        // Toggle camera button
+        document.getElementById('toggleCamera').addEventListener('click', function() {
+            if (!isScanning) {
+                startScanner();
+            } else {
+                stopScanner();
+            }
+        });
+
+        function startScanner() {
+            document.getElementById('cameraPlaceholder').style.display = 'none';
+            document.getElementById('reader').style.display = 'block';
+            document.getElementById('toggleCamera').textContent = 'Stop Camera';
+            document.getElementById('toggleCamera').classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+            document.getElementById('toggleCamera').classList.add('bg-red-600', 'hover:bg-red-700');
+            
+            html5QrcodeScanner = new Html5Qrcode("reader");
+            
+            html5QrcodeScanner.start(
+                { facingMode: "environment" },
+                {
+                    fps: 10,
+                    qrbox: { width: 250, height: 250 }
+                },
+                onScanSuccess,
+                onScanError
+            ).catch(err => {
+                alert('Unable to start camera. Please check permissions.');
+                stopScanner();
+            });
+            
+            isScanning = true;
+        }
+
+        function stopScanner() {
+            if (html5QrcodeScanner) {
+                html5QrcodeScanner.stop().then(() => {
+                    document.getElementById('reader').style.display = 'none';
+                    document.getElementById('cameraPlaceholder').style.display = 'flex';
+                    document.getElementById('toggleCamera').textContent = 'Start Camera';
+                    document.getElementById('toggleCamera').classList.remove('bg-red-600', 'hover:bg-red-700');
+                    document.getElementById('toggleCamera').classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+                    isScanning = false;
+                });
+            }
+        }
+
+        function onScanSuccess(decodedText, decodedResult) {
+            // Show success message
+            document.getElementById('scanResult').style.display = 'block';
+            document.getElementById('cardLink').href = decodedText;
+            
+            // Stop scanner
+            stopScanner();
+            
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = decodedText;
+            }, 2000);
+        }
+
+        function onScanError(errorMessage) {
+            // Silent errors - no need to log every frame
+        }
+
+        // Manual entry form
+        document.getElementById('manualForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const url = document.getElementById('manualUrl').value;
+            window.location.href = url;
+        });
+    </script>
+</body>
+</html>

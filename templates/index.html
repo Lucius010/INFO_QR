@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR-Connect - Digital Business Cards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-slate-900 mb-2">QR-Connect</h1>
+            <p class="text-slate-600">Create and share your digital business card</p>
+        </header>
+
+        <!-- Hero Section -->
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-indigo-100 rounded-full mb-4">
+                        <i class="fas fa-qrcode text-3xl text-indigo-600"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">Your Professional Identity, One Scan Away</h2>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                        Create a stunning digital business card with a QR code. Share your contact information instantly.
+                    </p>
+                </div>
+
+                <!-- CTA Buttons -->
+                <!-- Updated URLs to match Flask routes -->
+                <div class="grid md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                    <a href="{{ url_for('create_card') }}" class="block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-4 px-6 rounded-xl transition-colors text-center">
+                        <i class="fas fa-plus-circle mr-2"></i>
+                        Create Your Card
+                    </a>
+                    <a href="{{ url_for('scanner') }}" class="block bg-slate-700 hover:bg-slate-800 text-white font-semibold py-4 px-6 rounded-xl transition-colors text-center">
+                        <i class="fas fa-camera mr-2"></i>
+                        Scan QR Code
+                    </a>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-md p-6 text-center">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-full mb-4">
+                        <i class="fas fa-mobile-alt text-xl text-blue-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Mobile Optimized</h3>
+                    <p class="text-sm text-slate-600">Perfect viewing experience on any device</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 text-center">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-green-100 rounded-full mb-4">
+                        <i class="fas fa-bolt text-xl text-green-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Instant Sharing</h3>
+                    <p class="text-sm text-slate-600">Share contacts with a single scan</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 text-center">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-purple-100 rounded-full mb-4">
+                        <i class="fas fa-palette text-xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Professional Design</h3>
+                    <p class="text-sm text-slate-600">Beautiful cards that make an impression</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
